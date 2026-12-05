@@ -1,0 +1,657 @@
+
+/* ========================================
+   1. GLOBAL VARIABLES
+======================================== */
+
+:root {
+    --navy: #172d46;
+    --blue: #28577c;
+    --ink: #243343;
+    --muted: #526477;
+    --light: #f1f5f8;
+    --line: #d7e0e8;
+    --white: #ffffff;
+}
+
+
+/* ========================================
+   2. GLOBAL STYLES
+======================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-padding-top: 90px;
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--ink);
+    background: var(--white);
+    line-height: 1.65;
+    font-size: 16px;
+}
+
+a {
+    color: var(--blue);
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid #b77d22;
+    outline-offset: 4px;
+}
+
+.container {
+    width: min(1100px, 90%);
+    margin: auto;
+}
+
+
+/* ========================================
+   3. ACCESSIBILITY
+======================================== */
+
+.skip {
+    position: absolute;
+    left: 12px;
+    top: -80px;
+    background: var(--white);
+    padding: 10px;
+    z-index: 10;
+}
+
+.skip:focus {
+    top: 5px;
+}
+
+
+/* ========================================
+   4. HEADER AND NAVIGATION
+======================================== */
+
+header {
+    background: var(--navy);
+    color: var(--white);
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    border-bottom: 3px solid #7395ad;
+}
+
+.nav-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    min-height: 72px;
+}
+
+.brand {
+    color: var(--white);
+    text-decoration: none;
+    font-size: 24px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.brand span {
+    font-size: 14px;
+    font-weight: normal;
+    margin-left: 10px;
+}
+
+nav {
+    display: flex;
+    gap: 20px;
+}
+
+nav a {
+    color: var(--white);
+    font-size: 14px;
+    text-decoration: none;
+    padding: 10px 0;
+    border-bottom: 2px solid transparent;
+}
+
+nav a:hover {
+    border-bottom-color: #a8c5da;
+}
+
+
+/* Mobile navigation button */
+
+.menu {
+    display: none;
+    background: transparent;
+    color: var(--white);
+    border: 1px solid #a8c5da;
+    border-radius: 4px;
+    padding: 6px 12px;
+}
+
+
+/* ========================================
+   5. HERO / HOME SECTION
+======================================== */
+
+.hero {
+    background: var(--navy);
+    color: var(--white);
+    padding: 82px 0 90px;
+}
+
+.hero .eyebrow {
+    color: #b9d2e4;
+}
+
+.hero p {
+    max-width: 720px;
+    color: #e0e9f0;
+}
+
+.hero h1 {
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    max-width: 900px;
+    line-height: 1.13;
+    margin: 12px 0 20px;
+}
+
+.lead {
+    font-size: 1.25rem;
+}
+
+.eyebrow {
+    font-size: 0.77rem;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin: 0 0 8px;
+}
+
+
+/* ========================================
+   6. BUTTONS
+======================================== */
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+.btn {
+    display: inline-block;
+    border: 1px solid transparent;
+    padding: 10px 20px;
+    border-radius: 4px;
+    text-decoration: none;
+    background: var(--white);
+    color: var(--navy);
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.btn:hover {
+    background: #e1eaf0;
+}
+
+.btn.outline {
+    background: transparent;
+    border-color: #a8c5da;
+    color: var(--white);
+}
+
+.btn.outline:hover {
+    background: #294661;
+}
+
+
+/* ========================================
+   7. GENERAL SECTION STYLES
+======================================== */
+
+.section {
+    padding: 55px 0;
+}
+
+.band {
+    background: var(--light);
+    border-block: 1px solid var(--line);
+}
+
+h2 {
+    font-size: 1.9rem;
+    line-height: 1.2;
+    color: var(--navy);
+    margin: 0 0 22px;
+}
+
+h3 {
+    font-size: 1.2rem;
+    color: var(--navy);
+    line-height: 1.35;
+    margin: 0 0 10px;
+}
+
+h4 {
+    margin: 18px 0 4px;
+    color: var(--navy);
+}
+
+p {
+    margin: 0 0 14px;
+}
+
+.subhead {
+    margin-top: 40px;
+}
+
+
+/* ========================================
+   8. GRID LAYOUTS
+======================================== */
+
+.facts,
+.grid,
+.two {
+    display: grid;
+    gap: 18px;
+}
+
+.facts,
+.grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+
+/* ========================================
+   9. ABOUT ME SECTION
+======================================== */
+
+.facts {
+    margin-top: 25px;
+}
+
+.facts div {
+    border-left: 3px solid var(--blue);
+    padding: 8px 14px;
+    background: var(--light);
+}
+
+.facts span {
+    display: block;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+
+/* ========================================
+   10. CONTENT PANELS
+======================================== */
+
+.panel {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 24px;
+    overflow-wrap: anywhere;
+}
+
+.panel p:last-child {
+    margin-bottom: 0;
+}
+
+.panel ul {
+    padding-left: 20px;
+    margin: 10px 0 15px;
+}
+
+.panel li {
+    margin-bottom: 6px;
+}
+
+.panel img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border-radius: 4px;
+    margin: 15px 0;
+}
+
+
+/* Pending content and source references */
+
+.pending {
+    font-size: 0.84rem;
+    color: #765115;
+    background: #fff8e9;
+    border-left: 3px solid #c69b4a;
+    padding: 8px 10px;
+}
+
+.source {
+    font-size: 0.83rem;
+    color: var(--muted);
+    margin-top: 12px;
+}
+
+
+/* ========================================
+   11. PROFESSIONAL SKILLS
+       AND GRADUATE ATTRIBUTES
+======================================== */
+
+.attributes {
+    margin: 0;
+}
+
+.attributes dt {
+    font-weight: bold;
+    color: var(--navy);
+    margin-top: 14px;
+}
+
+.attributes dd {
+    margin: 0 0 14px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 14px;
+}
+
+
+/* ========================================
+   12. PROJECTS SECTION
+======================================== */
+
+.featured {
+    border-top: 4px solid var(--blue);
+    margin-bottom: 20px;
+}
+
+.featured h3 {
+    font-size: 1.6rem;
+}
+
+.other-projects {
+    margin-top: 20px;
+}
+
+.text-link {
+    font-weight: bold;
+    text-underline-offset: 3px;
+}
+
+.text-link:hover {
+    color: var(--navy);
+}
+
+
+/* ========================================
+   13. CAREER DEVELOPMENT SECTION
+======================================== */
+
+.timeline {
+    border-left: 3px solid #a0b5c7;
+    margin: 25px 0 25px 8px;
+    padding-left: 24px;
+}
+
+.timeline article {
+    position: relative;
+    margin-bottom: 24px;
+}
+
+.timeline article::before {
+    content: "";
+    position: absolute;
+    left: -32px;
+    top: 7px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--blue);
+}
+
+.timeline span {
+    font-size: 0.85rem;
+    font-weight: bold;
+    color: var(--blue);
+}
+
+.timeline h3 {
+    margin-top: 5px;
+}
+
+.target {
+    margin-top: 30px;
+}
+
+
+/* ========================================
+   14. FOOTER
+======================================== */
+
+footer {
+    background: var(--navy);
+    color: var(--white);
+    padding: 26px 0;
+}
+
+footer p {
+    font-size: 0.85rem;
+    color: #c4d5e2;
+    margin: 0;
+}
+
+footer a {
+    color: var(--white);
+}
+
+.footer-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+
+/* ========================================
+   15. RESPONSIVE DESIGN - TABLETS
+======================================== */
+
+@media (max-width: 950px) {
+
+    .menu {
+        display: block;
+    }
+
+    nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--navy);
+        padding: 14px 5%;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    nav.open {
+        display: flex;
+    }
+
+    nav a {
+        padding: 12px 0;
+    }
+
+    .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+/* ========================================
+   16. RESPONSIVE DESIGN - MOBILE
+======================================== */
+
+@media (max-width: 600px) {
+
+    .two,
+    .grid,
+    .facts {
+        grid-template-columns: 1fr;
+    }
+
+    .brand {
+        font-size: 20px;
+        white-space: normal;
+    }
+
+    .brand span {
+        display: block;
+        font-size: 12px;
+        margin-left: 0;
+    }
+
+    .nav-wrap {
+        gap: 10px;
+    }
+
+    .hero {
+        padding: 50px 0;
+    }
+
+    .hero h1 {
+        font-size: 2.2rem;
+    }
+
+    .section {
+        padding: 35px 0;
+    }
+
+    .panel {
+        padding: 18px;
+    }
+
+    h2 {
+        font-size: 1.6rem;
+    }
+
+    .footer-wrap {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+}
+
+
+/* ========================================
+   17. ACCESSIBILITY - REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+}
+
+
+/* ========================================
+   18. PRINT AND PDF EXPORT
+======================================== */
+
+@media print {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    header,
+    footer,
+    .actions,
+    .skip {
+        display: none;
+    }
+
+    body {
+        font-size: 10pt;
+    }
+
+    .container {
+        width: 100%;
+    }
+
+    .hero {
+        background: var(--white);
+        color: var(--ink);
+        padding: 12px 0;
+        border-bottom: 2px solid var(--navy);
+    }
+
+    .hero p,
+    .hero .eyebrow {
+        color: var(--ink);
+    }
+
+    .hero h1 {
+        font-size: 26pt;
+    }
+
+    .section {
+        padding: 18px 0;
+    }
+
+    .band {
+        background: var(--white);
+        border: 0;
+    }
+
+    .panel {
+        break-inside: avoid;
+        padding: 12px;
+    }
+
+    .grid,
+    .two {
+        gap: 10px;
+    }
+
+    h2,
+    h3,
+    h4 {
+        break-after: avoid;
+    }
+
+    .pending {
+        background: var(--white);
+    }
+
+    a {
+        color: var(--ink);
+    }
+
+    @page {
+        margin: 15mm;
+    }
+
+}
